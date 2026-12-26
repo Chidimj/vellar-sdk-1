@@ -21,6 +21,39 @@ adds:
   error class.
 
 Changes outside `contrib/` are verified patches in its `proposed/` folder.
+## Runnable examples: agent x402 flow, custom review UI, non-browser sessions, manual wiring (#1096, #1097, #1098, #1099)
+
+[contrib/vellar-sdk-1096-1097-1098-1099/](vellar-sdk-1096-1097-1098-1099/README.md)
+adds four examples that run end to end against mocks, each with a test in the
+hermetic suite:
+
+- **#1096** [`agent-x402-flow.ts`](vellar-sdk-1096-1097-1098-1099/agent-x402-flow.ts):
+  `wallet.agents.mint` with a spending-limit policy grant, then
+  `createSessionKeySigner`, then a settled `wallet.x402.fetch`. Covers the
+  same flow as the doc page from [#1050](https://github.com/Vellar-Wallet/vellar-sdk/issues/1050).
+- **#1097** [`custom-review.ts`](vellar-sdk-1096-1097-1098-1099/custom-review.ts):
+  a custom review step on `preparePayment` and `confirm`, covering approve and
+  user-cancel. Covers the same scenario as the doc page from [#1132](https://github.com/Vellar-Wallet/vellar-sdk/issues/1132).
+- **#1098** [`session-store-adapters.ts`](vellar-sdk-1096-1097-1098-1099/session-store-adapters.ts):
+  file-backed and serialized in-memory `createSessionStore` adapters for CLI
+  and server processes, with a session surviving a simulated restart. Related
+  non-browser adapter test: [#1008](https://github.com/Vellar-Wallet/vellar-sdk/issues/1008).
+- **#1099** [`manual-wiring.ts`](vellar-sdk-1096-1097-1098-1099/manual-wiring.ts):
+  `createPasskeyKitConnector`, `createPaymentClient` and `createSessionStore`
+  wired by hand in place of `createVellarWallet`. Covers the same wiring as the
+  doc page from [#1012](https://github.com/Vellar-Wallet/vellar-sdk/issues/1012).
+
+Also includes `proposed/x402-catalog-guard.patch`, which fixes a dev bug that
+makes every `wallet.x402.fetch` throw `CatalogEntryUnverifiableError`.
+## Typed-error docs check, generator, pinned codes, and MCP payer startup diagnostic (#1083, #1085, #1086, #1087)
+
+[contrib/vellar-sdk-1083-1085-1086-1087/](vellar-sdk-1083-1085-1086-1087/README.md)
+adds a check that every exported `src` error class is documented in
+`error-codes.md`, a generator for the page's stable-codes table that reads each
+class's `code` from the shared base type, a test pinning the codes of the four most
+important x402 errors by name, and a test that the MCP payer reports an
+`X402NotConfiguredError` at startup as one redacted stderr line. Changes needed
+outside `contrib/` are prepared as verified patches in its `proposed/` folder.
 ## Ledger-window reset timing, friendbot command, and MCP payer session vs on-chain window (#1072, #1073, #1078, #1079)
 
 [contrib/vellar-sdk-1072-1073-1078-1079/](vellar-sdk-1072-1073-1078-1079/README.md)
